@@ -1,7 +1,7 @@
 pipeline {
     agent { 
         node {
-            label 'docker-agent-python'
+            label 'docker-local-python'
             }
       }
     triggers {
@@ -12,7 +12,6 @@ pipeline {
             steps {
                 echo "Building.."
                 sh '''
-                cd myapp
                 pip install -r requirements.txt
                 '''
             }
@@ -22,8 +21,7 @@ pipeline {
                 echo "Testing.."
                 sh '''
                 cd myapp
-                python3 hello.py
-                python3 hello.py --name=Brad
+                python3 prime_number.py
                 '''
             }
         }
