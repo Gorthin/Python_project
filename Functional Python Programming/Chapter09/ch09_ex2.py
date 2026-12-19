@@ -74,10 +74,7 @@ True
 """
 
 def performance():
-    
-"""Takes almost 1 minute."""
-
-"""Zajmuje prawie 1 minutę. """
+    """Takes almost 1 minute."""
     import timeit
     perf = timeit.timeit(
         """list(permutations(range(10)))""",

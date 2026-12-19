@@ -228,7 +228,7 @@ def Gamma1(t: float) -> float:
     return prod(map(fst, terms))/(t*prod(map(snd, terms)))
 
 # Obejmuje to dwa iloczyny:  iloczyn licznika i mianownika 
-:
+
 # Funkcja `` num_den () `` emituje sekwencję par, `` (n, d) ``. 
 #
 # Możemy uznać ją za sekwencję następujących par: 

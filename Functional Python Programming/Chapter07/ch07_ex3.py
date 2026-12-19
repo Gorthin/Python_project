@@ -73,7 +73,7 @@ def rank(
                 yield (base+1+base+dups)/2, value
             base += dups
 
-    // Alternatywa: Prawidłowa, rekurencyjna wersja funkcji rank_output loop
+    #  Alternatywa: Prawidłowa, rekurencyjna wersja funkcji rank_output loop
     # pylint: disable=pointless-string-statement
     """
     def rank_output(duplicates, key_iter, base=0):
