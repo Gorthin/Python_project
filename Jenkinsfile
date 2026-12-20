@@ -10,7 +10,7 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo "Building.."
+                echo "Building..."
                 sh '''
                 python3 --version
                 pip --version
@@ -22,7 +22,7 @@ pipeline {
         }
         stage('Test') {
             steps {
-                echo "Testing.."
+                echo "Testing..."
                 sh '''
                 . venv/bin/activate
                 python3 prime_number.py
@@ -31,9 +31,9 @@ pipeline {
         }
         stage('Deliver') {
             steps {
-                echo 'Deliver....'
+                echo 'Deliver...'
                 sh '''
-                echo "doing delivery stuff.."
+                echo "doing delivery stuff."
                 '''
             }
         }
