@@ -2,8 +2,8 @@ pipeline {
     agent { 
         node {
             label 'docker-local-python'
-            }
-      }
+        }
+    }
     triggers {
         pollSCM '* * * * *'
     }
@@ -11,8 +11,11 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building.."
-                sh 'python --version'
-                sh 'pip --version'
+                sh '''
+                python3 --version
+                pip --version
+                python3 -m venv venv
+                . venv/bin/activate
                 pip install -r requirements.txt
                 '''
             }
@@ -21,6 +24,7 @@ pipeline {
             steps {
                 echo "Testing.."
                 sh '''
+                . venv/bin/activate
                 python3 prime_number.py
                 '''
             }
