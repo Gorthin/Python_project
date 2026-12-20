@@ -11,7 +11,8 @@ pipeline {
         stage('Build') {
             steps {
                 echo "Building.."
-                sh '''
+                sh 'python --version'
+                sh 'pip --version'
                 pip install -r requirements.txt
                 '''
             }
@@ -20,7 +21,6 @@ pipeline {
             steps {
                 echo "Testing.."
                 sh '''
-                cd myapp
                 python3 prime_number.py
                 '''
             }
